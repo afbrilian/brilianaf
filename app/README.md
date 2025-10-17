@@ -35,20 +35,6 @@ cd app
 npm install
 ```
 
-3. Set up environment variables:
-
-```bash
-cp env.example .env
-```
-
-Edit `.env` and add your EmailJS credentials:
-
-```
-VITE_EMAILJS_SERVICE_ID=your_service_id
-VITE_EMAILJS_TEMPLATE_ID=your_template_id
-VITE_EMAILJS_PUBLIC_KEY=your_public_key
-```
-
 ## 🚀 Development
 
 Start the development server:
