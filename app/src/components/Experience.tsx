@@ -135,7 +135,7 @@ const Experience = () => {
         <div className="relative mx-auto max-w-6xl">
           {/* Main Timeline Line - From first card to last card */}
           <motion.div
-            initial={{ scaleY: 0 }}
+            initial={{ scaleY: 0.8 }}
             whileInView={{ scaleY: 1 }}
             viewport={{
               once: true,
@@ -265,9 +265,9 @@ const Experience = () => {
               color: 'bg-orange-50 hover:bg-orange-100',
             },
             {
-              number: '50+',
-              label: 'Projects',
-              icon: '🚀',
+              number: '10+',
+              label: 'Languages',
+              icon: '💻',
               color: 'bg-purple-50 hover:bg-purple-100',
             },
           ].map((stat, index) => (
