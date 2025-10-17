@@ -103,17 +103,14 @@ const Hero = () => {
 
             {/* Call to Action */}
             <motion.div variants={itemVariants} className="pt-4">
-              <motion.button
+              <motion.a
+                href="mailto:hello@brilian.af"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => {
-                  const contactSection = document.getElementById('contact')
-                  contactSection?.scrollIntoView({ behavior: 'smooth' })
-                }}
-                className="btn-primary px-8 py-4 text-lg"
+                className="btn-primary inline-block px-8 py-4 text-center text-lg"
               >
                 Get In Touch
-              </motion.button>
+              </motion.a>
             </motion.div>
           </div>
 
