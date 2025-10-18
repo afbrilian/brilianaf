@@ -59,3 +59,14 @@
     transform: scaleY(1);
   }
 }
+
+/* Timeline Dot Positioning */
+.timeline-dot {
+  left: calc(1rem - 8px);
+}
+
+@media (min-width: 768px) {
+  .timeline-dot {
+    left: calc(50% - 7px) !important;
+  }
+}

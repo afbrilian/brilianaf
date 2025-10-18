@@ -143,9 +143,9 @@ const Experience = () => {
               margin: '-100px 0px 0px 0px',
             }}
             transition={{ duration: 2, ease: 'easeInOut' }}
-            className="absolute left-1/2 w-1 -translate-x-1/2 rounded-full bg-gradient-to-b from-primary-500 to-primary-600"
+            className="absolute left-4 w-1 rounded-full bg-gradient-to-b from-primary-500 to-primary-600 md:left-1/2 md:-translate-x-1/2"
             style={{
-              top: '28px',
+              top: '36px',
               height: '86.6%',
             }}
           />
@@ -155,7 +155,7 @@ const Experience = () => {
             {experiences.map((exp, index) => (
               <div
                 key={exp.id}
-                className="relative flex items-center justify-center"
+                className="relative flex items-start md:items-center md:justify-center"
               >
                 {/* Timeline Dot - Positioned on the timeline line */}
                 <motion.div
@@ -163,44 +163,48 @@ const Experience = () => {
                   whileInView={{ scale: 1, opacity: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 + 0.3 }}
-                  className="absolute left-1/2 top-6 z-20 h-5 w-5 -translate-x-1/2 rounded-full border-4 border-white bg-gradient-to-r from-primary-500 to-primary-600 shadow-xl"
+                  className="timeline-dot absolute z-20 h-5 w-5 -translate-x-1/2 rounded-full border-4 border-white bg-gradient-to-r from-primary-500 to-primary-600 shadow-xl"
                   style={{
-                    left: 'calc(50% - 8px)',
+                    top: '36px',
                   }}
                 />
 
                 {/* Content Card */}
                 <div
-                  className={`w-5/12 ${index % 2 === 0 ? 'mr-auto pr-8' : 'ml-auto pl-8'}`}
+                  className={`w-full pl-16 md:w-5/12 md:pl-0 ${
+                    index % 2 === 0
+                      ? 'md:mr-auto md:pr-8'
+                      : 'md:ml-auto md:pl-8'
+                  }`}
                 >
                   <motion.div
                     initial={{ opacity: 0, y: 50 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, delay: index * 0.1 }}
-                    className="group relative overflow-hidden rounded-2xl border border-gray-200 bg-white p-6 shadow-lg transition-all duration-300 hover:border-primary-200 hover:shadow-xl"
+                    className="group relative overflow-hidden rounded-2xl border border-gray-200 bg-white p-4 shadow-lg transition-all duration-300 hover:border-primary-200 hover:shadow-xl md:p-6"
                   >
-                    <div className="mb-4 flex items-start justify-between">
+                    <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg border border-gray-200 bg-white shadow-md">
+                        <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-gray-200 bg-white shadow-md">
                           <img
                             src={exp.companyIcon}
                             alt={`${exp.company} logo`}
                             className="h-full w-full object-contain p-1"
                           />
                         </div>
-                        <div>
-                          <h3 className="text-lg font-bold text-gray-900">
+                        <div className="min-w-0 flex-1">
+                          <h3 className="text-base font-bold text-gray-900 sm:text-lg">
                             {exp.title}
                           </h3>
-                          <h4 className="text-base font-semibold text-primary-600">
+                          <h4 className="text-sm font-semibold text-primary-600 sm:text-base">
                             {exp.company}
                           </h4>
                         </div>
                       </div>
                     </div>
 
-                    <div className="mb-3 flex items-center gap-4 text-sm text-gray-500">
+                    <div className="mb-3 flex flex-col gap-2 text-sm text-gray-500 sm:flex-row sm:items-center sm:gap-4">
                       <span className="flex items-center gap-1">
                         📅 {exp.period}
                       </span>
@@ -211,21 +215,21 @@ const Experience = () => {
                       )}
                     </div>
 
-                    <p className="leading-relaxed text-gray-700">
+                    <p className="text-sm leading-relaxed text-gray-700 sm:text-base">
                       {exp.description}
                     </p>
 
                     {/* All Achievements */}
                     {exp.achievements.length > 0 && (
                       <div className="mt-4 border-t border-gray-100 pt-4">
-                        <p className="mb-2 text-sm font-medium text-gray-800">
+                        <p className="mb-2 text-xs font-medium text-gray-800 sm:text-sm">
                           Key Achievements:
                         </p>
                         <ul className="space-y-2">
                           {exp.achievements.map((achievement, achIndex) => (
                             <li
                               key={achIndex}
-                              className="flex items-start text-sm text-gray-600"
+                              className="flex items-start text-xs text-gray-600 sm:text-sm"
                             >
                               <span className="mr-2 mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary-500" />
                               <span className="leading-relaxed">
@@ -244,7 +248,7 @@ const Experience = () => {
         </div>
 
         {/* Fun Stats */}
-        <div className="mt-20 grid grid-cols-2 gap-4 md:grid-cols-4">
+        <div className="mt-16 grid grid-cols-2 gap-3 sm:gap-4 md:mt-20 md:grid-cols-4">
           {[
             {
               number: '7',
@@ -282,10 +286,12 @@ const Experience = () => {
                 y: -4,
                 transition: { duration: 0.2 },
               }}
-              className={`group relative rounded-xl ${stat.color} p-4 text-center transition-all duration-300`}
+              className={`group relative rounded-xl ${stat.color} p-3 text-center transition-all duration-300 sm:p-4`}
             >
-              <div className="mb-2 text-2xl">{stat.icon}</div>
-              <div className="mb-1 text-xl font-bold text-gray-900">
+              <div className="mb-1 text-xl sm:mb-2 sm:text-2xl">
+                {stat.icon}
+              </div>
+              <div className="mb-1 text-lg font-bold text-gray-900 sm:text-xl">
                 {stat.number}
               </div>
               <p className="text-xs font-medium text-gray-600">{stat.label}</p>
