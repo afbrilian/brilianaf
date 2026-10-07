@@ -1,0 +1,14 @@
+---
+description: brilianaf multi-agent workflow for this personal website
+alwaysApply: true
+---
+
+# brilianaf
+
+Follow [AGENTS.md](../../AGENTS.md). This rule is the Cursor entry point. Do not duplicate that workflow here.
+
+The agent that received the user request is the Brain. Choose a direct edit, one Worker, or 2–3 Workers. Meaningful work gets an independent read-only Reviewer and `ponytail-review`.
+
+Ponytail is the official rule `ponytail.mdc` plus the upstream skills in `.agents/skills/`. Do not rewrite them. Do not install Ponytail Cursor hooks in this repo; they conflict with `ponytail.mdc` and do not apply to subagents.
+
+Cursor models are listed in AGENTS.md. Do not deploy. Stage explicit files only.

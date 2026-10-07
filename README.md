@@ -12,6 +12,10 @@ Visit the website: **[brilian.af](https://brilian.af)**
 - **LinkedIn**: [linkedin.com/in/brilian](https://www.linkedin.com/in/brilian/)
 - **GitHub**: [github.com/afbrilian](https://github.com/afbrilian)
 
+## Development
+
+The site source is in `app/`. Agent workflow: [AGENTS.md](AGENTS.md).
+
 ## 📄 License
 
 This project is open source and available under the [MIT License](LICENSE).
