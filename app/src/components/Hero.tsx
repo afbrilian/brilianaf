@@ -57,17 +57,23 @@ const Hero = () => {
                 <span className="text-orange-500">BRILIAN</span>
               </motion.h1>
 
-              <motion.div variants={itemVariants} className="space-y-3">
-                <span className="block text-2xl font-semibold leading-tight text-orange-600 md:text-3xl">
-                  Fully Product. Fully Engineer. Leading Both.
+              <motion.p
+                variants={itemVariants}
+                className="text-2xl font-semibold leading-tight text-orange-600 md:text-3xl"
+              >
+                <span className="block">Fully Product. Fully Engineer.</span>
+                Leading{' '}
+                <span className="relative">
+                  Both
+                  <motion.span
+                    className="absolute -bottom-1.5 left-0 h-1 rounded-full bg-gradient-to-r from-orange-500 to-orange-600"
+                    initial={{ width: 0 }}
+                    animate={{ width: '100%' }}
+                    transition={{ delay: 1, duration: 0.8 }}
+                  />
                 </span>
-                <motion.div
-                  className="h-1 w-16 rounded-full bg-gradient-to-r from-orange-500 to-orange-600"
-                  initial={{ width: 0 }}
-                  animate={{ width: 64 }}
-                  transition={{ delay: 1, duration: 0.8 }}
-                />
-              </motion.div>
+                .
+              </motion.p>
             </motion.div>
 
             {/* Contact Information */}
