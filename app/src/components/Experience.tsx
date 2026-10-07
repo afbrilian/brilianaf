@@ -38,7 +38,7 @@ const Experience = () => {
       period: 'Feb 2026 – Present',
       location: 'Canada (Remote)',
       description: 'Canadian ticketing marketplace.',
-      companyIcon: '/assets/fansfirst.svg',
+      companyIcon: '/assets/fansfirst.png',
       achievements: [
         'Lead technical strategy, architecture, and engineering execution for the platform.',
         'Improve engineering workflows, ownership, QA, and release processes.',
