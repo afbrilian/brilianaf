@@ -4,6 +4,7 @@ interface ExperienceItem {
   id: string
   title: string
   company: string
+  type?: 'Freelance'
   period: string
   description: string
   achievements: string[]
@@ -13,7 +14,7 @@ interface ExperienceItem {
 }
 
 const Experience = () => {
-  const experiences: ExperienceItem[] = [
+  const currentExperiences: ExperienceItem[] = [
     {
       id: 'exp-1',
       title: 'DEV LEAD',
@@ -29,6 +30,25 @@ const Experience = () => {
         'Aligned engineering roadmaps with product strategy, ensuring scalable, reliable, cloud-ready releases.',
       ],
     },
+    {
+      id: 'exp-8',
+      title: 'FRACTIONAL ENGINEERING LEAD',
+      company: 'FansFirst Tickets Inc.',
+      type: 'Freelance',
+      period: 'Feb 2026 – Present',
+      location: 'Canada (Remote)',
+      description: 'Canadian ticketing marketplace.',
+      companyIcon: '/assets/fansfirst.svg',
+      achievements: [
+        'Lead technical strategy, architecture, and engineering execution for the platform.',
+        'Improve engineering workflows, ownership, QA, and release processes.',
+        'Lead anonymous ticket transfer, inventory centralization, third-party integrations, platform security, AWS infrastructure, and incident response.',
+        'Partner with founders on product decisions, technical tradeoffs, and engineering priorities.',
+      ],
+    },
+  ]
+
+  const pastExperiences: ExperienceItem[] = [
     {
       id: 'exp-2',
       title: 'DEV LEAD',
@@ -118,6 +138,73 @@ const Experience = () => {
     },
   ]
 
+  const renderCard = (exp: ExperienceItem, delay: number) => (
+    <motion.div
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay }}
+      className="group relative overflow-hidden rounded-2xl border border-gray-200 bg-white p-4 shadow-lg transition-all duration-300 hover:border-primary-200 hover:shadow-xl md:p-6"
+    >
+      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-gray-200 bg-white shadow-md">
+            <img
+              src={exp.companyIcon}
+              alt={`${exp.company} logo`}
+              className="h-full w-full object-contain p-1"
+            />
+          </div>
+          <div className="min-w-0 flex-1">
+            <h3 className="text-base font-bold text-gray-900 sm:text-lg">
+              {exp.title}
+            </h3>
+            <div className="flex flex-wrap items-center gap-2">
+              <h4 className="text-sm font-semibold text-primary-600 sm:text-base">
+                {exp.company}
+              </h4>
+              {exp.type && (
+                <span className="rounded-full bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700">
+                  {exp.type}
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="mb-3 flex flex-col gap-2 text-sm text-gray-500 sm:flex-row sm:items-center sm:gap-4">
+        <span className="flex items-center gap-1">📅 {exp.period}</span>
+        {exp.location && (
+          <span className="flex items-center gap-1">📍 {exp.location}</span>
+        )}
+      </div>
+
+      <p className="text-sm leading-relaxed text-gray-700 sm:text-base">
+        {exp.description}
+      </p>
+
+      {exp.achievements.length > 0 && (
+        <div className="mt-4 border-t border-gray-100 pt-4">
+          <p className="mb-2 text-xs font-medium text-gray-800 sm:text-sm">
+            Key Achievements:
+          </p>
+          <ul className="space-y-2">
+            {exp.achievements.map(achievement => (
+              <li
+                key={achievement}
+                className="flex items-start text-xs text-gray-600 sm:text-sm"
+              >
+                <span className="mr-2 mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary-500" />
+                <span className="leading-relaxed">{achievement}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </motion.div>
+  )
+
   return (
     <section id="experience" className="section-padding bg-white">
       <div className="container-max">
@@ -133,36 +220,55 @@ const Experience = () => {
 
         {/* Timeline Content */}
         <div className="relative mx-auto max-w-6xl">
-          {/* Main Timeline Line - From first card to last card */}
-          <motion.div
-            initial={{ scaleY: 0.8 }}
-            whileInView={{ scaleY: 1 }}
-            viewport={{
-              once: true,
-              amount: 0.01,
-              margin: '-100px 0px 0px 0px',
-            }}
-            transition={{ duration: 2, ease: 'easeInOut' }}
-            className="absolute left-4 w-1 rounded-full bg-gradient-to-b from-primary-500 to-primary-600 md:left-1/2 md:-translate-x-1/2"
-            style={{
-              top: '36px',
-              height: '86.6%',
-            }}
-          />
-
-          {/* Timeline Items */}
           <div className="space-y-8">
-            {experiences.map((exp, index) => (
+            <div className="relative flex items-start">
+              <motion.div
+                initial={{ scaleY: 0.8 }}
+                whileInView={{ scaleY: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, ease: 'easeInOut' }}
+                className="absolute left-4 top-9 h-[calc(100%+2rem)] w-1 origin-top rounded-full bg-gradient-to-b from-primary-500 to-primary-600 md:left-1/2 md:-translate-x-1/2"
+              />
+
+              <motion.div
+                initial={{ scale: 0, opacity: 0 }}
+                whileInView={{ scale: 1, opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+                className="timeline-dot absolute z-20 h-5 w-5 -translate-x-1/2 rounded-full border-4 border-white bg-gradient-to-r from-primary-500 to-primary-600 shadow-xl"
+                style={{ top: '36px' }}
+              />
+
+              <div className="flex w-full flex-col gap-8 pl-16 md:flex-row md:justify-between md:pl-0">
+                {currentExperiences.map(exp => (
+                  <div key={exp.id} className="w-full md:w-5/12">
+                    {renderCard(exp, 0)}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {pastExperiences.map((exp, index) => (
               <div
                 key={exp.id}
                 className="relative flex items-start md:items-center md:justify-center"
               >
+                {index < pastExperiences.length - 1 && (
+                  <motion.div
+                    initial={{ scaleY: 0.8 }}
+                    whileInView={{ scaleY: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8, ease: 'easeInOut' }}
+                    className="absolute left-4 top-9 h-[calc(100%+2rem)] w-1 origin-top rounded-full bg-gradient-to-b from-primary-500 to-primary-600 md:left-1/2 md:-translate-x-1/2"
+                  />
+                )}
+
                 {/* Timeline Dot - Positioned on the timeline line */}
                 <motion.div
                   initial={{ scale: 0, opacity: 0 }}
                   whileInView={{ scale: 1, opacity: 1 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 + 0.3 }}
+                  transition={{ duration: 0.5, delay: (index + 1) * 0.1 + 0.3 }}
                   className="timeline-dot absolute z-20 h-5 w-5 -translate-x-1/2 rounded-full border-4 border-white bg-gradient-to-r from-primary-500 to-primary-600 shadow-xl"
                   style={{
                     top: '36px',
@@ -173,74 +279,11 @@ const Experience = () => {
                 <div
                   className={`w-full pl-16 md:w-5/12 md:pl-0 ${
                     index % 2 === 0
-                      ? 'md:mr-auto md:pr-8'
-                      : 'md:ml-auto md:pl-8'
+                      ? 'md:ml-auto md:pl-8'
+                      : 'md:mr-auto md:pr-8'
                   }`}
                 >
-                  <motion.div
-                    initial={{ opacity: 0, y: 50 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: index * 0.1 }}
-                    className="group relative overflow-hidden rounded-2xl border border-gray-200 bg-white p-4 shadow-lg transition-all duration-300 hover:border-primary-200 hover:shadow-xl md:p-6"
-                  >
-                    <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-gray-200 bg-white shadow-md">
-                          <img
-                            src={exp.companyIcon}
-                            alt={`${exp.company} logo`}
-                            className="h-full w-full object-contain p-1"
-                          />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <h3 className="text-base font-bold text-gray-900 sm:text-lg">
-                            {exp.title}
-                          </h3>
-                          <h4 className="text-sm font-semibold text-primary-600 sm:text-base">
-                            {exp.company}
-                          </h4>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="mb-3 flex flex-col gap-2 text-sm text-gray-500 sm:flex-row sm:items-center sm:gap-4">
-                      <span className="flex items-center gap-1">
-                        📅 {exp.period}
-                      </span>
-                      {exp.location && (
-                        <span className="flex items-center gap-1">
-                          📍 {exp.location}
-                        </span>
-                      )}
-                    </div>
-
-                    <p className="text-sm leading-relaxed text-gray-700 sm:text-base">
-                      {exp.description}
-                    </p>
-
-                    {/* All Achievements */}
-                    {exp.achievements.length > 0 && (
-                      <div className="mt-4 border-t border-gray-100 pt-4">
-                        <p className="mb-2 text-xs font-medium text-gray-800 sm:text-sm">
-                          Key Achievements:
-                        </p>
-                        <ul className="space-y-2">
-                          {exp.achievements.map((achievement, achIndex) => (
-                            <li
-                              key={achIndex}
-                              className="flex items-start text-xs text-gray-600 sm:text-sm"
-                            >
-                              <span className="mr-2 mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary-500" />
-                              <span className="leading-relaxed">
-                                {achievement}
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </motion.div>
+                  {renderCard(exp, (index + 1) * 0.1)}
                 </div>
               </div>
             ))}
@@ -251,7 +294,7 @@ const Experience = () => {
         <div className="mt-16 grid grid-cols-2 gap-3 sm:gap-4 md:mt-20 md:grid-cols-4">
           {[
             {
-              number: '7',
+              number: '8',
               label: 'Companies',
               icon: '🏢',
               color: 'bg-blue-50 hover:bg-blue-100',
