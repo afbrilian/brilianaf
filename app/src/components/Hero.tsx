@@ -19,7 +19,7 @@ const Hero = () => {
       opacity: 1,
       transition: {
         duration: 0.6,
-        ease: 'easeOut',
+        ease: 'easeOut' as const,
       },
     },
   }
@@ -31,7 +31,7 @@ const Hero = () => {
       rotate: 0,
       transition: {
         duration: 0.8,
-        ease: 'easeOut',
+        ease: 'easeOut' as const,
       },
     },
   }
@@ -57,12 +57,9 @@ const Hero = () => {
                 <span className="text-orange-500">BRILIAN</span>
               </motion.h1>
 
-              <motion.div
-                variants={itemVariants}
-                className="flex items-center space-x-3"
-              >
-                <span className="text-2xl font-semibold text-orange-600 md:text-3xl">
-                  SOFTWARE ENGINEER
+              <motion.div variants={itemVariants} className="space-y-3">
+                <span className="block text-2xl font-semibold leading-tight text-orange-600 md:text-3xl">
+                  Fully Product. Fully Engineer. Leading Both.
                 </span>
                 <motion.div
                   className="h-1 w-16 rounded-full bg-gradient-to-r from-orange-500 to-orange-600"
