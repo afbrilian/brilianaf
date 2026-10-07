@@ -240,8 +240,13 @@ const Experience = () => {
               />
 
               <div className="flex w-full flex-col gap-8 pl-16 md:flex-row md:justify-between md:pl-0">
-                {currentExperiences.map(exp => (
-                  <div key={exp.id} className="w-full md:w-5/12">
+                {currentExperiences.map((exp, index) => (
+                  <div
+                    key={exp.id}
+                    className={`w-full md:w-5/12 ${
+                      index === 0 ? 'md:pr-8' : 'md:pl-8'
+                    }`}
+                  >
                     {renderCard(exp, 0)}
                   </div>
                 ))}
